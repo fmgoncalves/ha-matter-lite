@@ -1,0 +1,23 @@
+name: rs-matter-server
+version: "0.1.16"            # also the upstream image tag; must match upstream.json
+slug: rs_matter_server       # never change: it names the storage folder
+description: Lightweight, unofficial Matter server for low-memory machines
+url: https://github.com/mrfyda/rs-matter-server
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/mrfyda/rs-matter-server   # prebuilt upstream image, nothing is compiled on the host
+stage: experimental
+startup: services
+boot: manual                 # default for new installs; users can turn on start on boot
+host_network: true           # Matter needs IPv6 link-local addresses and mDNS multicast
+map:
+  - type: app_config         # /config here, /addon_configs/<app id> over SSH; must belong to uid 65532
+    read_only: false
+environment:
+  STORAGE_PATH: /config
+  LISTEN_ADDRESS: "127.0.0.1:5580"   # the API has no login: loopback only
+  DISABLE_BLUETOOTH: "true"          # upstream's Bluetooth pairing does not connect; pair with the phone app
+  LOG_LEVEL: info
+options: {}
+schema: {}
